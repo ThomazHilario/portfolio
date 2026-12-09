@@ -36,6 +36,7 @@ As skills seguem o padrão Agent Skills e ficam em `.claude/skills/`, um local c
 - `create-feature`: planeja, implementa, valida e revisa a feature antes de concluir.
 - `code-review`: revisa mudanças staged quando acionada isoladamente; no fluxo de `create-feature`, também revisa alterações staged e unstaged da feature.
 - `skill-creator`: orienta a criação de novas skills portáveis.
+- `diagnose-build-deploy`: investiga erros de código, compilação, build, execução e deploy, explica a causa e orienta ou aplica uma correção segura.
 
 Nenhuma dessas skills faz staging ou commit automaticamente. A disponibilidade e a forma de invocar skills podem variar conforme a versão e o modo de cada ferramenta.
 
