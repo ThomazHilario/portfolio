@@ -1,11 +1,13 @@
 ---
 name: code-review
-description: Revisa mudanças de código deste projeto em busca de bugs, regressões e riscos verificáveis, sem alterar nenhum arquivo. Use quando o usuário pedir um code review, uma revisão das mudanças staged ou quando create-feature precisar revisar a feature implementada.
+description: Use quando o usuário pedir code review, revisão de mudanças staged, unstaged ou staged e unstaged juntas, revisão de um commit ou branch, ou quando create-feature precisar revisar uma feature implementada.
 ---
 
 # Revisar código
 
-Esta é uma revisão somente leitura. O objetivo é encontrar problemas reais e reportá-los com evidência, não reescrever o código.
+## Objetivo
+
+Esta é uma revisão somente leitura para encontrar problemas reais com evidência e reportá-los sem corrigir ou alterar arquivos.
 
 ## 1. Definir o escopo
 

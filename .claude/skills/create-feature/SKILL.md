@@ -1,9 +1,13 @@
 ---
 name: create-feature
-description: Planeja, implementa, valida e revisa uma nova feature ou mudança de comportamento neste portfólio. Use quando o usuário pedir para criar, adicionar ou implementar uma feature, seção, página ou componente.
+description: Use quando o usuário pedir para criar, adicionar ou implementar uma feature, seção, página ou componente neste portfólio.
 ---
 
 # Criar uma feature
+
+## Objetivo
+
+Entregar uma mudança pequena e completa, preservar o estado preexistente do workspace e validar o comportamento antes de concluir.
 
 1. **Preparar o contexto.**
    - Leia `AGENTS.md`.

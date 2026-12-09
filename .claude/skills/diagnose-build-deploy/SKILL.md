@@ -1,16 +1,18 @@
 ---
 name: diagnose-build-deploy
-description: Diagnostica e corrige erros de código, compilação, build, execução e deploy deste projeto, a partir de logs e da reprodução do problema. Use quando o usuário relatar uma falha, colar um log ou erro, pedir para explicar uma mensagem, ou quando um build, a execução local ou um deploy não concluir.
+description: Use quando o usuário relatar uma falha, colar um log ou erro, pedir para explicar uma mensagem, ou quando lint, typecheck, build, execução local ou deploy não concluir neste projeto.
 ---
 
 # Diagnosticar erros e falhas de deploy
 
-O objetivo é encontrar a causa raiz com evidência e aplicar a menor correção segura, sem esconder o erro nem alterar o que não está relacionado.
+## Objetivo
+
+Encontrar a causa raiz com evidência e aplicar a menor correção segura, sem esconder o erro nem alterar o que não está relacionado.
 
 ## 1. Preparar o contexto
 
 - Leia `AGENTS.md` e os scripts de `package.json` para conhecer os comandos reais do projeto. Não use comandos que não existam.
-- Registre o estado do Git na conversa (não em arquivos): `git status --short` e `git diff`. Isso separa o que já estava alterado do que você mudar. Preserve mudanças preexistentes; nunca faça staging, commit, stash, reset ou checkout.
+- Registre o baseline na conversa (não em arquivos): `git status --short`, `git diff`, `git diff --cached` e `git ls-files --others --exclude-standard`. Isso separa o que já estava alterado do que você mudar. Preserve mudanças staged, unstaged e untracked preexistentes; nunca faça staging, commit, stash, reset ou checkout.
 - Verifique a versão de Node e o gerenciador de pacotes em uso (lockfile presente, campo `engines`, `.nvmrc`), pois divergências entre ambientes são causa frequente de falhas.
 
 ## 2. Entender o problema
@@ -65,6 +67,25 @@ Classifique a falha para escolher o caminho:
   - Rodar comandos destrutivos (`rm -rf`, `git reset --hard`, limpar cache global).
     Explique a ação e seu efeito antes de pedir.
 - Faça no máximo 3 tentativas de correção para a mesma falha. Se persistir, pare, resuma o que foi descartado e peça o dado ou o passo que falta.
+
+## Erros comuns
+
+| Racionalização                                                                         | Resposta                                                                                                       |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| "A produção caiu, aplique primeiro o ajuste mais provável."                            | Pressão não transforma hipótese em evidência. Identifique a causa ou reporte o próximo dado necessário.        |
+| "O build passa localmente, então o deploy é o problema."                               | Compare release, Node, lockfile e configuração antes de concluir.                                              |
+| "Como a última linha é de hidratação, o problema está no componente que aparece nela." | Erros posteriores são consequência; procure e trate a primeira falha causal.                                   |
+| "Um workaround faz o processo passar."                                                 | Ocultar erro não corrige causa raiz. Não use flags de ignorar erros sem autorização explícita e justificativa. |
+
+## Sinais de perigo
+
+Pare e reavalie se você estiver prestes a:
+
+- trocar um diagnóstico por um palpite só para ganhar tempo;
+- aplicar várias mudanças ao mesmo tempo;
+- ocultar TypeScript, ESLint ou build sem explicar;
+- acessar ou repetir um segredo encontrado em logs ou arquivos de ambiente;
+- usar operações destrutivas ou publicar/reverter produção sem autorização.
 
 ## 6. Validar
 
