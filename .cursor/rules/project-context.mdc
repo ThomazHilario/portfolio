@@ -1,0 +1,8 @@
+---
+description: Contexto, arquitetura e padrões compartilhados deste projeto
+alwaysApply: true
+---
+
+Leia e siga o `AGENTS.md` na raiz como fonte canônica do contexto, arquitetura, padrões e comandos do projeto. Consulte a documentação da versão instalada do Next.js antes de escrever código Next.js, conforme indicado nesse arquivo.
+
+As skills compartilhadas do repositório estão em `.claude/skills/`; use a skill apropriada para fluxos de feature, revisão de código ou criação de skills.

@@ -27,6 +27,18 @@ To learn more about Next.js, take a look at the following resources:
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
+## Instruções para assistentes de IA
+
+As regras e o mapa da arquitetura do projeto estão centralizados em [`AGENTS.md`](./AGENTS.md). Leia esse arquivo antes de implementar mudanças. O `CLAUDE.md` inclui essas mesmas regras; o GitHub Copilot e o Cursor possuem pontos de entrada curtos em `.github/copilot-instructions.md` e `.cursor/rules/project-context.mdc`.
+
+As skills seguem o padrão Agent Skills e ficam em `.claude/skills/`, um local compartilhado reconhecido pelas integrações suportadas do Copilot, Cursor e Claude Code:
+
+- `create-feature`: planeja, implementa, valida e revisa a feature antes de concluir.
+- `code-review`: revisa mudanças staged quando acionada isoladamente; no fluxo de `create-feature`, também revisa alterações staged e unstaged da feature.
+- `skill-creator`: orienta a criação de novas skills portáveis.
+
+Nenhuma dessas skills faz staging ou commit automaticamente. A disponibilidade e a forma de invocar skills podem variar conforme a versão e o modo de cada ferramenta.
+
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
